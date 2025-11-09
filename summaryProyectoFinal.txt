@@ -1,0 +1,37 @@
+RESUMEN PROYECTO:
+1 - Estaciones como Hilos Concurrentes
+	- Las Estaciones implementan Runnable.
+	- Cada estación actua como un Hilo Independiente usando ScheduledExecutorService.
+	- Las Estaciones procesan vehiculos concurentemente con sincronización apropiada.
+
+2 - ScheduledExecutorService para la llegada de Vehículos
+	- Simulador.java usa ScheduledExecutorService para hacer schedule a las Operaciones de las Estaciones.
+	- GeneradorVehiculos.java usa scheduleAtFixedRate para generar vehiculos en intervalos regulares.
+
+3 - CyclicBarrier para Sincronización de Movimiento de Vehiculos
+	- Estación.java usa CyclicBarrier para sincronizar Estaciones.
+	- Asegura que todas las Estaciones completen procesamiento antes de saltar al siguiente ciclo.
+
+4 - Optimización de IA
+	- OptimizadorAEstrellaConIA.java implementa A* + Reinforcement Learning para optimización avanzada de rutas.
+	- ReinforcementLearningAgent.java implementa Q-Learning para aprendizaje continuo de la experiencia.
+	- Sirve para minimizar el tiempo de viaje, mejorar la eficiencia energética, y optimizar rutas dinámicamente basándose en datos históricos.
+
+- Componentes:
+* App.java: JavaFX punto de entrada
+* PrimaryController.java: Controlador de UI para visualización en tiempo real.
+* Simulador.java: Clase que se encarga de la Simulación entera
+* Estación.java: Hilos Concurrentes de Estaciones
+* GeneradorVehiculos.java: Servicio de Generación de Vehiculos
+* OptimizadorAEstrella.java: Optimización mediante IA de las Rutas.
+* ReinforcementLearningAgent.java: Agente de Aprendizaje por Refuerzo
+* ServiceRegistry.java: Clase de Coordinación Central
+
+- Implementación IA:
+A* + Reinforcement Learning: Optimiza Rutas usando:
+* A* Algoritmo: f(n) = g(n) + h(n) donde g(n) es el costo acumulado y h(n) heurística (distancia euclidiana)
+* Q-Learning: Aprende de la experiencia de rutas previas para mejorar decisiones futuras
+* Múltiples Criterios: Evalúa tiempo, energía y congestión simultáneamente
+* Adaptación Dinámica: Se adapta en base a congestión de la Red y aprende de resultados históricos
+
+- Se configura el Sistema entero mediante Configuracion.java
